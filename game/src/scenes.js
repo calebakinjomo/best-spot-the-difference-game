@@ -96,10 +96,17 @@ function drawHarbourBase(ctx) {
   sky.addColorStop(1, '#ffb98a');
   rect(ctx, 0, 0, PANEL_W, 240, sky);
 
-  // Sun with soft glow.
-  circle(ctx, 80, 70, 46, 'rgba(255, 214, 120, 0.35)');
-  circle(ctx, 80, 70, 34, '#ffcf5c');
-  circle(ctx, 80, 70, 26, '#ffe08a');
+  // Sun with a strong amber core and short rays, so it reads as a sun
+  // against the pale dawn sky instead of washing out into a hollow ring.
+  circle(ctx, 80, 70, 48, 'rgba(255, 190, 60, 0.35)');
+  circle(ctx, 80, 70, 36, '#ffb52e');
+  circle(ctx, 80, 70, 27, '#ff8f1f');
+  circle(ctx, 80, 70, 18, '#ffd166');
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    line(ctx, 80 + Math.cos(a) * 42, 70 + Math.sin(a) * 42,
+      80 + Math.cos(a) * 52, 70 + Math.sin(a) * 52, '#ffcf5c', 3);
+  }
 
   // Clouds.
   drawCloud(ctx, 280, 55, 1, 'rgba(255,255,255,0.92)');
@@ -120,9 +127,19 @@ function drawHarbourBase(ctx) {
   line(ctx, 220, 292, 290, 292, 'rgba(255,255,255,0.45)', 2);
   line(ctx, 420, 272, 490, 272, 'rgba(255,255,255,0.5)', 2);
   line(ctx, 150, 312, 230, 312, 'rgba(255,255,255,0.4)', 2);
+  line(ctx, 200, 272, 260, 272, 'rgba(255,255,255,0.4)', 2);
+  line(ctx, 480, 318, 540, 318, 'rgba(255,255,255,0.45)', 2);
+  line(ctx, 250, 318, 310, 318, 'rgba(255,255,255,0.35)', 2);
+  line(ctx, 330, 252, 380, 252, 'rgba(255,255,255,0.35)', 2);
+  // Sun glitter on the water below the sun.
+  line(ctx, 56, 286, 96, 286, 'rgba(255, 210, 100, 0.75)', 2);
+  line(ctx, 66, 300, 106, 300, 'rgba(255, 210, 100, 0.6)', 2);
+  line(ctx, 60, 316, 88, 316, 'rgba(255, 210, 100, 0.5)', 2);
 
   // Rocky point and lighthouse (tower body only; stripes are a difference).
   poly(ctx, [[440, 330], [500, 330], [512, 240], [428, 240]], '#8a7a68');
+  poly(ctx, [[440, 330], [462, 330], [458, 240], [428, 240]], '#a08a76');
+  line(ctx, 446, 250, 452, 322, 'rgba(255,255,255,0.25)', 2);
   rect(ctx, 452, 118, 36, 124, '#fdf6e3');
   rect(ctx, 448, 108, 44, 12, '#3a3a3a');
   circle(ctx, 470, 100, 12, '#ffe08a');
@@ -144,12 +161,25 @@ function drawHarbourBase(ctx) {
   rect(ctx, 168, 310, 8, 26, '#6b4226');
   line(ctx, 40, 300, 40, 262, '#5a4632', 3);
 
-  // Sand strip with shells.
+  // Sand strip with shells, a starfish and seaweed tufts at the waterline.
   rect(ctx, 0, 330, PANEL_W, 70, '#f2d8a0');
   circle(ctx, 90, 352, 5, '#ff9db1');
   circle(ctx, 210, 372, 5, '#ffffff');
   circle(ctx, 330, 356, 5, '#ffb98a');
   circle(ctx, 520, 380, 5, '#ff9db1');
+  circle(ctx, 280, 366, 5, '#ff9db1');
+  circle(ctx, 430, 378, 5, '#ffffff');
+  circle(ctx, 160, 356, 4, '#ffb13c');
+  // Little starfish.
+  drawStar4(ctx, 150, 372, 8, '#e8823a');
+  drawStar4(ctx, 400, 352, 6, '#e8823a');
+  // Seaweed tufts where the water meets the sand.
+  line(ctx, 58, 336, 54, 326, '#3a7a4a', 2);
+  line(ctx, 62, 336, 62, 324, '#4a9d5c', 2);
+  line(ctx, 66, 336, 70, 326, '#3a7a4a', 2);
+  line(ctx, 522, 338, 518, 328, '#3a7a4a', 2);
+  line(ctx, 526, 338, 526, 326, '#4a9d5c', 2);
+  line(ctx, 530, 338, 534, 328, '#3a7a4a', 2);
   line(ctx, 60, 388, 140, 388, 'rgba(180,140,80,0.5)', 2);
   line(ctx, 380, 388, 470, 388, 'rgba(180,140,80,0.5)', 2);
 }
@@ -264,9 +294,28 @@ function drawMarketBase(ctx) {
     circle(ctx, bx, yy, 3, '#fff3c4');
   }
 
-  // Ground.
+  // Ground: cobbles, woven mats in front of the stalls, warm pools of
+  // light under the string lights, and a fruit basket between the stalls.
   rect(ctx, 0, 330, PANEL_W, 70, '#241d33');
   line(ctx, 0, 330, PANEL_W, 330, '#4a3a5e', 2);
+  ellipse(ctx, 150, 366, 110, 16, 'rgba(255, 209, 102, 0.08)');
+  ellipse(ctx, 410, 366, 110, 16, 'rgba(255, 209, 102, 0.08)');
+  rect(ctx, 70, 340, 160, 34, '#3a2a4d');
+  rect(ctx, 70, 340, 160, 4, '#4a3a5e');
+  rect(ctx, 330, 340, 160, 34, '#2a2a44');
+  rect(ctx, 330, 340, 160, 4, '#4a3a5e');
+  for (let i = 0; i < 9; i++) {
+    ellipse(ctx, 30 + i * 62, 388, 12, 4, 'rgba(255,255,255,0.07)');
+  }
+  // Basket of fruit between the stalls.
+  rect(ctx, 252, 352, 40, 22, '#6b4a2f');
+  rect(ctx, 252, 352, 40, 5, '#4a3220');
+  circle(ctx, 262, 348, 6, '#ff5a3c');
+  circle(ctx, 274, 348, 6, '#ffb13c');
+  circle(ctx, 282, 350, 6, '#ff5a3c');
+  // A small paper lantern resting on the ground by the right stall.
+  circle(ctx, 512, 366, 10, '#ff6b5e');
+  rect(ctx, 506, 354, 12, 4, '#ffd166');
 
   // Left stall: striped awning (its colours are a difference), back wall
   // and counter.
@@ -299,10 +348,11 @@ function drawMarketBase(ctx) {
   line(ctx, 300, 120, 300, 70, '#0f1424', 2);
 
   // Cat sitting on a crate by the left stall (its tail is a difference).
+  // Warm grey-brown fur so the cat reads against the dark crate.
   rect(ctx, 196, 300, 52, 30, '#6b4a2f');
-  ellipse(ctx, 222, 292, 16, 13, '#3a3a3a');
-  poly(ctx, [[210, 282], [214, 270], [218, 281]], '#3a3a3a');
-  poly(ctx, [[226, 281], [230, 270], [234, 282]], '#3a3a3a');
+  ellipse(ctx, 222, 292, 16, 13, '#8a7a68');
+  poly(ctx, [[210, 282], [214, 270], [218, 281]], '#8a7a68');
+  poly(ctx, [[226, 281], [230, 270], [234, 282]], '#8a7a68');
   circle(ctx, 216, 290, 2, '#ffd166');
   circle(ctx, 228, 290, 2, '#ffd166');
 
@@ -345,7 +395,7 @@ const SCENE_MARKET = {
         ctx.beginPath();
         ctx.moveTo(236, 296);
         ctx.quadraticCurveTo(252, 292, 250, 274);
-        ctx.strokeStyle = '#3a3a3a';
+        ctx.strokeStyle = '#8a7a68';
         ctx.lineWidth = 4;
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -354,7 +404,7 @@ const SCENE_MARKET = {
         ctx.beginPath();
         ctx.moveTo(236, 296);
         ctx.quadraticCurveTo(250, 302, 252, 314);
-        ctx.strokeStyle = '#3a3a3a';
+        ctx.strokeStyle = '#8a7a68';
         ctx.lineWidth = 4;
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -391,8 +441,9 @@ const SCENE_MARKET = {
       id: 'fish', label: 'a fish on the ice', x: 380, y: 262, r: 20,
       drawLeft: null,
       drawRight: (ctx) => {
-        ellipse(ctx, 372, 262, 13, 6, '#5a7fa8');
-        poly(ctx, [[384, 262], [392, 256], [392, 268]], '#5a7fa8');
+        ellipse(ctx, 372, 262, 13, 6, '#2f5f8f');
+        poly(ctx, [[384, 262], [392, 256], [392, 268]], '#2f5f8f');
+        line(ctx, 366, 262, 378, 262, '#7fb2d8', 1);
       },
     },
   ],
@@ -415,12 +466,24 @@ function drawCampBase(ctx) {
   // Moon (its phase is a difference).
   circle(ctx, 80, 60, 24, '#f7ead0');
 
-  // Mountains.
+  // Mountains with a shaded face on each peak, snow caps, and tiny pines
+  // along the ridge so the range reads as a landscape, not bare triangles.
   poly(ctx, [[0, 240], [120, 150], [240, 240]], '#3a2f4d');
+  poly(ctx, [[120, 150], [240, 240], [180, 240]], '#2c2340');
   poly(ctx, [[180, 240], [320, 130], [460, 240]], '#2e2140');
+  poly(ctx, [[320, 130], [460, 240], [390, 240]], '#241a33');
   poly(ctx, [[400, 240], [500, 160], [560, 240]], '#3a2f4d');
+  poly(ctx, [[500, 160], [560, 240], [530, 240]], '#2c2340');
   poly(ctx, [[110, 162], [120, 150], [132, 164], [120, 170]], '#fdf6e3');
   poly(ctx, [[308, 144], [320, 130], [334, 146], [320, 152]], '#fdf6e3');
+  drawTree(ctx, 150, 240, 0.32, '#1c2418', '#1f4d2e');
+  drawTree(ctx, 255, 240, 0.28, '#1c2418', '#1f4d2e');
+  drawTree(ctx, 470, 240, 0.3, '#1c2418', '#265c36');
+  // Fireflies drifting over the dark sky.
+  circle(ctx, 140, 110, 2, 'rgba(255, 240, 150, 0.9)');
+  circle(ctx, 420, 90, 2, 'rgba(255, 240, 150, 0.8)');
+  circle(ctx, 520, 120, 2, 'rgba(255, 240, 150, 0.9)');
+  circle(ctx, 60, 200, 2, 'rgba(255, 240, 150, 0.7)');
 
   // Pines.
   drawTree(ctx, 60, 330, 1.1, '#4a3220', '#1f4d2e');
@@ -428,9 +491,20 @@ function drawCampBase(ctx) {
   drawTree(ctx, 530, 320, 0.9, '#4a3220', '#265c36');
   drawTree(ctx, 30, 320, 0.8, '#4a3220', '#265c36');
 
-  // Ground.
+  // Ground with grass tufts, pebbles and two wildflowers.
   rect(ctx, 0, 330, PANEL_W, 70, '#2e3d24');
   line(ctx, 0, 330, PANEL_W, 330, '#1f2a18', 2);
+  const tufts = [[40, 386], [90, 392], [180, 388], [330, 390], [440, 386], [520, 392], [300, 384]];
+  for (const [tx, ty] of tufts) {
+    line(ctx, tx - 5, ty, tx - 7, ty - 9, '#4a7a3a', 2);
+    line(ctx, tx, ty, tx, ty - 11, '#5a8a42', 2);
+    line(ctx, tx + 5, ty, tx + 7, ty - 9, '#4a7a3a', 2);
+  }
+  circle(ctx, 60, 352, 3, '#5a6a4a');
+  circle(ctx, 360, 382, 3, '#5a6a4a');
+  circle(ctx, 480, 352, 3, '#5a6a4a');
+  circle(ctx, 340, 388, 3, '#ff9db1');
+  circle(ctx, 480, 390, 3, '#ffd166');
 
   // Tent (its little flag is a difference).
   poly(ctx, [[210, 340], [280, 230], [350, 340]], '#e8823a');
@@ -465,11 +539,12 @@ function drawCampBase(ctx) {
   circle(ctx, 88, 364, 2, '#ffffff');
   circle(ctx, 96, 367, 2, '#ffffff');
 
-  // Owl on a branch (its eyes are a difference).
+  // Owl on a branch (its eyes are a difference). Warm light-brown body so
+  // the owl reads against the dark mountain behind it.
   line(ctx, 420, 170, 490, 160, '#4a3220', 5);
-  ellipse(ctx, 452, 148, 16, 19, '#6b5a45');
-  poly(ctx, [[440, 132], [444, 120], [448, 131]], '#6b5a45');
-  poly(ctx, [[456, 131], [460, 120], [464, 132]], '#6b5a45');
+  ellipse(ctx, 452, 148, 16, 19, '#9a7a55');
+  poly(ctx, [[440, 132], [444, 120], [448, 131]], '#9a7a55');
+  poly(ctx, [[456, 131], [460, 120], [464, 132]], '#9a7a55');
   poly(ctx, [[450, 152], [454, 152], [452, 158]], '#ffb13c');
 
   // Lantern hanging from the branch.
@@ -552,9 +627,11 @@ const SCENE_CAMP = {
       id: 'bird', label: 'a bird on the branch', x: 200, y: 110, r: 16,
       drawLeft: null,
       drawRight: (ctx) => {
-        ellipse(ctx, 200, 110, 10, 7, '#3a3a3a');
-        circle(ctx, 209, 106, 4, '#3a3a3a');
-        line(ctx, 196, 116, 200, 116, '#3a3a3a', 2);
+        ellipse(ctx, 200, 110, 13, 8, '#1f1a26');
+        circle(ctx, 211, 105, 5, '#1f1a26');
+        poly(ctx, [[207, 103], [211, 100], [214, 104]], '#ffb13c');
+        line(ctx, 194, 112, 206, 106, '#1f1a26', 3);
+        line(ctx, 196, 117, 201, 118, '#1f1a26', 2);
       },
     },
     {
