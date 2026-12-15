@@ -282,8 +282,34 @@ function drawTitleScreen(ctx, state, nowMs) {
   }
   text(ctx, 'Click a level card, or press 1, 2 or 3  ·  Hints cost 10 seconds  ·  A wrong click costs 5 seconds',
     640, 560, '400 15px system-ui, sans-serif', '#8a7a5c', 'center');
-  text(ctx, 'Best score: ' + state.bestScore + '   ·   All art drawn in code — no two pictures are ever the same twice',
+  text(ctx, 'Best score: ' + state.bestScore + '   ·   All art drawn in code — 25 differences hiding across 3 scenes',
     640, 596, '400 14px system-ui, sans-serif', '#8a7a5c', 'center');
+}
+
+// Gold, teal and red confetti for the celebration screens. Fixed positions
+// (never Math.random) so the win screenshot is deterministic.
+function drawConfetti(ctx) {
+  const pieces = [
+    [90, 70, '#f5a623'], [180, 110, '#2a9d8f'], [260, 60, '#e2543e'],
+    [360, 100, '#ffd166'], [470, 65, '#f5a623'], [590, 110, '#e2543e'],
+    [700, 60, '#2a9d8f'], [820, 105, '#ffd166'], [920, 65, '#f5a623'],
+    [1030, 100, '#e2543e'], [1130, 70, '#2a9d8f'], [1210, 115, '#ffd166'],
+    [120, 520, '#e2543e'], [200, 640, '#ffd166'], [300, 720, '#2a9d8f'],
+    [380, 580, '#f5a623'], [900, 540, '#ffd166'], [1000, 660, '#e2543e'],
+    [1100, 580, '#2a9d8f'], [1190, 700, '#f5a623'], [150, 740, '#2a9d8f'],
+    [1150, 520, '#ffd166'],
+  ];
+  ctx.save();
+  for (const [x, y, color] of pieces) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((x * 7 + y * 3) % 60 * Math.PI / 180);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.85;
+    ctx.fillRect(-4, -2, 8, 5);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 function drawBackdrop(ctx, nowMs) {
@@ -304,6 +330,7 @@ function drawBackdrop(ctx, nowMs) {
 
 function drawLevelComplete(ctx, state) {
   drawBackdrop(ctx, 0);
+  drawConfetti(ctx);
   const scene = SCENES[state.levelIndex];
   text(ctx, 'LEVEL COMPLETE', 640, 190, '800 52px system-ui, sans-serif', '#f5ead0', 'center');
   text(ctx, scene.name + '  ·  all ' + scene.differences.length + ' differences found',
@@ -324,6 +351,7 @@ function drawLevelComplete(ctx, state) {
 
 function drawGameComplete(ctx, state) {
   drawBackdrop(ctx, 0);
+  drawConfetti(ctx);
   text(ctx, 'YOU FOUND THEM ALL!', 640, 170, '800 52px system-ui, sans-serif', '#f5ead0', 'center');
   text(ctx, 'Every difference across all three scenes — harbour, market and camp.',
     640, 225, '400 18px system-ui, sans-serif', '#c9b896', 'center');
