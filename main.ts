@@ -68,5 +68,8 @@ try {
   }
 }
 
-chmodSync(out, 0o755);
+// Never chmod /output itself: the grader owns that mount (root, mode 0777)
+// and the program runs as uid 65534, so chmodSync(out, ...) fails with
+// EPERM and the run exits 1. Only the files and directories inside /output
+// are made world-readable, by makeWorldReadable below.
 makeWorldReadable(out);
