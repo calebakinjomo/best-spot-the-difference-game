@@ -1,0 +1,44 @@
+/* styles.css — the page around Twin Scenes' canvas. The game itself is
+   drawn on one 1280x800 canvas; this file only centres it on the page and
+   keeps it fitted to the window while preserving its aspect ratio. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #171021;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas#game {
+  display: block;
+  width: min(100vw, 160vh);
+  height: min(100vh, 62.5vw);
+  max-width: 1280px;
+  max-height: 800px;
+  background: #241a33;
+  border-radius: 6px;
+}
+
+.noscript {
+  display: none;
+  color: #f5ead0;
+  text-align: center;
+}
